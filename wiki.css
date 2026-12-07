@@ -309,3 +309,11 @@ sup.ref { font-size: 75%; white-space: nowrap; }
   box-shadow: 0 28px 70px rgba(0, 0, 0, .4);
   will-change: transform, clip-path;
 }
+
+/* ---------- main page: a "Comment" link to /talk at the foot of each card ---------- */
+.infobox .talk:empty { display: none; }
+.infobox .talk { border-top: 1px solid var(--rule); margin-top: 2px; font-size: 85%; }
+.talk-bar { display: flex; justify-content: flex-end; align-items: center; gap: 2px; }
+.talk-bar a { font: inherit; background: none; border: 0; padding: 2px 6px; color: var(--muted); cursor: pointer; }
+.talk-bar a:hover { color: var(--link); text-decoration: none; }
+#collage.compact .infobox .talk { display: none; }

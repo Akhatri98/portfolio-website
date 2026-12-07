@@ -76,6 +76,7 @@ function build(e) {
       <a href="https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon}" target="_blank" rel="noopener">View larger map</a>
     </div>`;
   }
+  html += `<div class="talk">${talkHTML(e.title)}</div>`;
   box.innerHTML = html;
 
   // broken / missing picture -> grey placeholder of the same height
@@ -479,6 +480,24 @@ themeBtn.addEventListener("click", () => {
   setTheme(next);
   try { localStorage.setItem("wiki-theme", next); } catch {}
 });
+
+// ---------- a link to comment on each card at /talk, with how many there are ----------
+let talk = null; // { comments } from /api/talk
+
+function talkHTML(title) {
+  if (!talk) return ""; // hidden until the API answers
+  const n = talk.comments.filter((c) => c.re === title).length;
+  return `<div class="talk-bar"><a href="/talk?re=${encodeURIComponent(title)}">Comment${n ? ` (${n})` : ""}</a></div>`;
+}
+
+fetch("/api/talk")
+  .then((r) => (r.ok ? r.json() : null))
+  .then((d) => {
+    talk = d;
+    collage.querySelectorAll(".infobox").forEach((b) => { b.querySelector(".talk").innerHTML = talkHTML(b.dataset.title); });
+    scheduleLayout();
+  })
+  .catch(() => {});
 
 let t;
 window.addEventListener("resize", () => {

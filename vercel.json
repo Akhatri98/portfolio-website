@@ -1,10 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "",
   "buildCommand": "",
   "cleanUrls": true,
   "redirects": [
-    { "source": "/wiki", "destination": "/", "permanent": true }
+    {
+      "source": "/wiki",
+      "destination": "/",
+      "permanent": true
+    }
   ]
 }
